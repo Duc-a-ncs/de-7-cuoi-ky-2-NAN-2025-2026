@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ĐỀ ÔN KIỂM TRA CUỐI HỌC KÌ II - Môn TOÁN 10</title>
+    
+    <!-- Cấu hình và tải MathJax để hiển thị công thức Toán -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        console.log('MathJax initial rendering complete');
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --success: #1e8e3e;
+            --danger: #d93025;
+            --bg: #f8f9fa;
+            --text: #202124;
+            --border: #dadce0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0;
+            color: var(--primary);
+        }
+        .header p {
+            font-style: italic;
+            color: #5f6368;
+        }
+        .section-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+        .option-label:hover {
+            background: #f1f3f4;
+        }
+        .option-label input {
+            margin-right: 10px;
+        }
+        
+        /* True/False table styling */
+        .tf-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .tf-table th, .tf-table td {
+            border: 1px solid var(--border);
+            padding: 10px;
+            text-align: left;
+        }
+        .tf-table th {
+            background: #f1f3f4;
+            text-align: center;
+        }
+        .tf-table td:nth-child(2), .tf-table td:nth-child(3) {
+            text-align: center;
+            width: 80px;
+        }
+
+        /* Short answer input styling */
+        .short-answer-input {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            width: 200px;
+            margin-left: 10px;
+        }
+
+        /* Buttons */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: var(--primary);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover {
+            background: #1557b0;
+        }
+        .btn-submit:disabled {
+            background: #9aa0a6;
+            cursor: not-allowed;
+        }
+
+        /* Results and Solutions */
+        #result-container {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background: #e6f4ea;
+            border-radius: 8px;
+            border: 1px solid var(--success);
+        }
+        #result-container h2 {
+            color: var(--success);
+            margin: 0 0 10px 0;
+        }
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff8e1;
+            border-left: 4px solid #fbbc04;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .solution-title {
+            font-weight: bold;
+            color: #d93025;
+            margin-bottom: 5px;
+        }
+        .correct-ans { color: var(--success); font-weight: bold; }
+        .wrong-ans { color: var(--danger); font-weight: bold; }
+        
+        .img-container {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>ĐỀ ÔN KIỂM TRA CUỐI HỌC KÌ II</h1>
+        <h2>Môn: Toán 10 - Thời gian: 90 phút</h2>
+        <p>ĐỀ SỐ 07 - MÃ ĐỀ: 710</p>
+    </div>
+
+    <form id="quizForm">
+        
+        <!-- PHẦN I -->
+        <div class="section-title">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn. (3.0 điểm)</div>
+        <p>Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</p>
+
+        <!-- Q1 -->
+        <div class="question" id="q1-container">
+            <div><b>Câu 1:</b> Phương trình chính tắc của đường hypebol $(H)$ có một tiêu điểm là $F_2(6;0)$ và đi qua điểm $A_2(4;0)$ là:</div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q1" value="A"> <b>A.</b> $\frac{x^2}{9} - \frac{y^2}{16} = 1$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="B"> <b>B.</b> $\frac{x^2}{25} - \frac{y^2}{16} = 1$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="C"> <b>C.</b> $\frac{x^2}{16} - \frac{y^2}{20} = 1$.</label>
+                <label class="option-label"><input type="radio" name="p1q1" value="D"> <b>D.</b> $\frac{x^2}{4} - \frac{y^2}{25} = 1$.</label>
+            </div>
+            <div class="solution" id="sol-p1q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Hypebol có tiêu điểm $F_2(6;0) \Rightarrow c = 6 \Rightarrow c^2 = 36$.<br>
+                Đi qua đỉnh $A_2(4;0) \Rightarrow a = 4 \Rightarrow a^2 = 16$.<br>
+                Ta có hệ thức: $b^2 = c^2 - a^2 = 36 - 16 = 20$.<br>
+                Vậy phương trình chính tắc của $(H)$ là: $\frac{x^2}{16} - \frac{y^2}{20} = 1$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question" id="q2-container">
+            <div><b>Câu 2:</b> Đa thức $P(x) = x^5 - 5x^4y + 10x^3y^2 - 10x^2y^3 + 5xy^4 - y^5$ là khai triển của nhị thức nào dưới đây?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q2" value="A"> <b>A.</b> $(x - y)^5$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="B"> <b>B.</b> $(x + y)^5$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="C"> <b>C.</b> $(2x - y)^5$.</label>
+                <label class="option-label"><input type="radio" name="p1q2" value="D"> <b>D.</b> $(x - 2y)^5$.</label>
+            </div>
+            <div class="solution" id="sol-p1q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Đây là khai triển nhị thức Niu-tơn chuẩn của biểu thức dạng $(a - b)^n$.<br>
+                Với các hệ số luân phiên dấu $+, -$ và ứng với dòng thứ 5 của tam giác Pascal ($1, 5, 10, 10, 5, 1$), ta nhận ra ngay đây là khai triển của $(x - y)^5$.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question" id="q3-container">
+            <div><b>Câu 3:</b> Có bao nhiêu số tự nhiên gồm 2 chữ số khác nhau?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q3" value="A"> <b>A.</b> $81$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="B"> <b>B.</b> $90$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="C"> <b>C.</b> $100$.</label>
+                <label class="option-label"><input type="radio" name="p1q3" value="D"> <b>D.</b> $72$.</label>
+            </div>
+            <div class="solution" id="sol-p1q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Gọi số có 2 chữ số khác nhau là $\overline{ab}$ ($a \neq 0, a \neq b$).<br>
+                Chữ số $a$ có 9 cách chọn (từ 1 đến 9).<br>
+                Chữ số $b$ có 9 cách chọn (từ 0 đến 9, bỏ đi chữ số $a$ đã chọn).<br>
+                Tổng số cách chọn là: $9 \times 9 = 81$ (số).<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question" id="q4-container">
+            <div><b>Câu 4:</b> Cho Elip có phương trình: $\frac{x^2}{25} + \frac{y^2}{9} = 1$, khi đó tổng khoảng cách từ một điểm $M$ trên Elip đến hai tiêu điểm bằng</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q4" value="A"> <b>A.</b> $6$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="B"> <b>B.</b> $10$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="C"> <b>C.</b> $8$.</label>
+                <label class="option-label"><input type="radio" name="p1q4" value="D"> <b>D.</b> $5$.</label>
+            </div>
+            <div class="solution" id="sol-p1q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tổng khoảng cách từ 1 điểm trên Elip đến 2 tiêu điểm chính là độ dài trục lớn $2a$.<br>
+                Từ phương trình Elip, ta có $a^2 = 25 \Rightarrow a = 5$.<br>
+                Suy ra tổng khoảng cách là $2a = 10$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question" id="q5-container">
+            <div><b>Câu 5:</b> Viết phương trình tổng quát của đường thẳng $d$ qua $M(-1;-4)$ và song song với đường thẳng $3x + 5y - 2 = 0$</div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q5" value="A"> <b>A.</b> $d: -x - 4y - 2 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="B"> <b>B.</b> $d: 3x + 5y + 23 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="C"> <b>C.</b> $d: 5x + 3y + 23 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q5" value="D"> <b>D.</b> $d: -3x - 5y + 23 = 0$.</label>
+            </div>
+            <div class="solution" id="sol-p1q5">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Đường thẳng $d$ song song với $3x + 5y - 2 = 0$ nên có phương trình dạng: $3x + 5y + c = 0$ ($c \neq -2$).<br>
+                Vì $d$ đi qua $M(-1; -4)$ nên: $3(-1) + 5(-4) + c = 0 \Leftrightarrow -23 + c = 0 \Rightarrow c = 23$.<br>
+                Vậy phương trình $d$ là $3x + 5y + 23 = 0$.<br>
+                <b>Đáp án đúng: B</b>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question" id="q6-container">
+            <div><b>Câu 6:</b> Đi từ A đến B có 3 con đường, đi từ B đến C có 4 con đường. Hỏi đi từ A đến C (qua B) có bao nhiêu cách đi?</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q6" value="A"> <b>A.</b> 7.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="B"> <b>B.</b> 8.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="C"> <b>C.</b> 10.</label>
+                <label class="option-label"><input type="radio" name="p1q6" value="D"> <b>D.</b> 12.</label>
+            </div>
+            <div class="solution" id="sol-p1q6">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Hành trình từ A đến C được chia làm 2 giai đoạn liên tiếp:<br>
+                - Giai đoạn 1: Đi từ A đến B có 3 cách.<br>
+                - Giai đoạn 2: Đi từ B đến C có 4 cách.<br>
+                Theo quy tắc nhân, số cách đi từ A đến C là: $3 \times 4 = 12$ (cách).<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question" id="q7-container">
+            <div><b>Câu 7:</b> Trong mặt phẳng tọa độ $(Oxy)$, cho các điểm $A(1;2), B(2;-1)$. Đường thẳng $\Delta$ đi qua điểm $A$, sao cho khoảng cách từ điểm $B$ đến đường thẳng $\Delta$ nhỏ nhất có phương trình là?</div>
+            <div class="options" style="grid-template-columns: 1fr 1fr;">
+                <label class="option-label"><input type="radio" name="p1q7" value="A"> <b>A.</b> $3x + y - 5 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="B"> <b>B.</b> $x - 3y + 5 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="C"> <b>C.</b> $3x + y - 1 = 0$.</label>
+                <label class="option-label"><input type="radio" name="p1q7" value="D"> <b>D.</b> $x - 3y - 1 = 0$.</label>
+            </div>
+            <div class="solution" id="sol-p1q7">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Gọi $H$ là hình chiếu của $B$ lên đường thẳng $\Delta$. Khoảng cách từ $B$ đến $\Delta$ chính là đoạn $BH$.<br>
+                Khoảng cách này nhỏ nhất và lớn hơn hoặc bằng 0. Do $\Delta$ luôn đi qua $A$, khoảng cách $BH$ đạt giá trị nhỏ nhất (bằng 0) khi và chỉ khi $\Delta$ đi qua cả $B$.<br>
+                Nói cách khác, $\Delta$ chính là đường thẳng $AB$.<br>
+                Vectơ chỉ phương $\vec{AB} = (1; -3) \Rightarrow$ Vectơ pháp tuyến $\vec{n} = (3; 1)$.<br>
+                Phương trình đường thẳng $AB$ qua $A(1; 2)$: $3(x - 1) + 1(y - 2) = 0 \Leftrightarrow 3x + y - 5 = 0$.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question" id="q8-container">
+            <div><b>Câu 8:</b> Cho đường thẳng $\Delta: 3x - 4y - 19 = 0$ và đường tròn $(C): (x-1)^2 + (y-1)^2 = 25$. Biết đường thẳng $\Delta$ cắt $(C)$ tại hai điểm phân biệt $A$ và $B$, khi đó độ dài đoạn thẳng $AB$ là</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q8" value="A"> <b>A.</b> 6.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="B"> <b>B.</b> 3.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="C"> <b>C.</b> 4.</label>
+                <label class="option-label"><input type="radio" name="p1q8" value="D"> <b>D.</b> 8.</label>
+            </div>
+            <div class="solution" id="sol-p1q8">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Đường tròn $(C)$ có tâm $I(1; 1)$ và bán kính $R = \sqrt{25} = 5$.<br>
+                Khoảng cách từ tâm $I$ đến đường thẳng $\Delta$ là: $d = \frac{|3(1) - 4(1) - 19|}{\sqrt{3^2 + (-4)^2}} = \frac{|-20|}{5} = 4$.<br>
+                Độ dài dây cung $AB$ được tính theo định lý Pytago: $AB = 2\sqrt{R^2 - d^2} = 2\sqrt{5^2 - 4^2} = 2\sqrt{9} = 6$.<br>
+                <b>Đáp án đúng: A</b>
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question" id="p1q9-container">
+            <div><b>Câu 9:</b> Chọn ngẫu nhiên một gia đình có hai con và quan sát giới tính của hai người con này. Tính xác suất của biến cố: "Gia đình đó có ít nhất một người con gái".</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q9" value="A"> <b>A.</b> $\frac{1}{4}$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="B"> <b>B.</b> $\frac{5}{6}$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="C"> <b>C.</b> $\frac{1}{6}$.</label>
+                <label class="option-label"><input type="radio" name="p1q9" value="D"> <b>D.</b> $\frac{3}{4}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q9">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Không gian mẫu giới tính của 2 người con là $\Omega = \{(T,T), (T,G), (G,T), (G,G)\}$ với $n(\Omega) = 4$.<br>
+                Biến cố đối của "có ít nhất một người con gái" là "cả hai đều là con trai" có 1 trường hợp là $(T,T)$.<br>
+                Xác suất cần tìm là: $P = 1 - \frac{1}{4} = \frac{3}{4}$.<br>
+                <b>Đáp án đúng: D</b>
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question" id="p1q10-container">
+            <div><b>Câu 10:</b> Một đội văn nghệ xung kích của trường X có 8 học sinh nam và 13 học sinh nữ. Cần chọn ngẫu nhiên 5 học sinh tham gia tiết mục hát tốp ca, tính xác suất để 5 học sinh được chọn đều là nữ.</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q10" value="A"> <b>A.</b> $\frac{8}{2907}$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="B"> <b>B.</b> $\frac{56}{1287}$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="C"> <b>C.</b> $\frac{143}{2261}$.</label>
+                <label class="option-label"><input type="radio" name="p1q10" value="D"> <b>D.</b> $\frac{87}{1453}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q10">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tổng số học sinh là $8 + 13 = 21$ học sinh.<br>
+                Số cách chọn 5 học sinh bất kỳ: $n(\Omega) = C_{21}^5 = 20349$.<br>
+                Số cách chọn 5 học sinh đều là nữ (từ 13 nữ): $n(A) = C_{13}^5 = 1287$.<br>
+                Xác suất cần tính: $P = \frac{1287}{20349} = \frac{143}{2261}$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question" id="p1q11-container">
+            <div><b>Câu 11:</b> Một tổ gồm 9 học sinh gồm 4 học sinh nữ và 5 học sinh nam. Chọn ngẫu nhiên từ tổ đó ra 3 học sinh. Xác suất để trong 3 học sinh chọn ra có số học sinh nam nhiều hơn số học sinh nữ bằng:</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q11" value="A"> <b>A.</b> $\frac{17}{42}$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="B"> <b>B.</b> $\frac{5}{42}$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="C"> <b>C.</b> $\frac{25}{42}$.</label>
+                <label class="option-label"><input type="radio" name="p1q11" value="D"> <b>D.</b> $\frac{10}{21}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q11">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Không gian mẫu (chọn 3 từ 9 học sinh): $n(\Omega) = C_9^3 = 84$.<br>
+                Để số nam nhiều hơn nữ trong 3 người, ta có các trường hợp:<br>
+                - TH1: 2 nam và 1 nữ $\Rightarrow C_5^2 \times C_4^1 = 10 \times 4 = 40$ cách.<br>
+                - TH2: 3 nam và 0 nữ $\Rightarrow C_5^3 \times C_4^0 = 10 \times 1 = 10$ cách.<br>
+                Tổng số cách thuận lợi: $40 + 10 = 50$.<br>
+                Xác suất: $P = \frac{50}{84} = \frac{25}{42}$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question" id="p1q12-container">
+            <div><b>Câu 12:</b> Một tổ có 7 nam và 3 nữ. Chọn ngẫu nhiên 2 người. Tính xác suất sao cho 2 người được chọn không có nữ nào cả.</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="p1q12" value="A"> <b>A.</b> $\frac{1}{15}$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="B"> <b>B.</b> $\frac{2}{15}$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="C"> <b>C.</b> $\frac{7}{15}$.</label>
+                <label class="option-label"><input type="radio" name="p1q12" value="D"> <b>D.</b> $\frac{8}{15}$.</label>
+            </div>
+            <div class="solution" id="sol-p1q12">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tổng số người trong tổ là $7 + 3 = 10$ người.<br>
+                Không gian mẫu (chọn 2 người): $n(\Omega) = C_{10}^2 = 45$.<br>
+                Không có nữ nào cả nghĩa là chọn 2 người đều là nam. Số cách: $n(A) = C_7^2 = 21$.<br>
+                Xác suất cần tính: $P = \frac{21}{45} = \frac{7}{15}$.<br>
+                <b>Đáp án đúng: C</b>
+            </div>
+        </div>
+
+        <!-- PHẦN II -->
+        <div class="section-title">PHẦN II. Câu trắc nghiệm đúng sai. (2.0 điểm)</div>
+        <p>Thí sinh trả lời từ câu 1 đến câu 2. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</p>
+
+        <!-- P2 Q1 -->
+        <div class="question" id="p2q1-container">
+            <div><b>Câu 1:</b> Một hộp có 5 viên bi xanh, 6 viên bi đỏ và 7 viên bi vàng. Xét phép thử chọn ngẫu nhiên 3 viên bi.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Không gian mẫu của phép thử là: 816</td>
+                    <td><input type="radio" name="p2q1a" value="True"></td>
+                    <td><input type="radio" name="p2q1a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Xác suất để chọn được 3 viên bi đỏ là: $\frac{1}{272}$</td>
+                    <td><input type="radio" name="p2q1b" value="True"></td>
+                    <td><input type="radio" name="p2q1b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Xác suất để chọn được 3 viên bi gồm 3 màu là: $\frac{35}{136}$</td>
+                    <td><input type="radio" name="p2q1c" value="True"></td>
+                    <td><input type="radio" name="p2q1c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Xác suất chọn được nhiều nhất 2 viên bi xanh là: $\frac{403}{408}$</td>
+                    <td><input type="radio" name="p2q1d" value="True"></td>
+                    <td><input type="radio" name="p2q1d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Tổng số bi trong hộp là $5 + 6 + 7 = 18$ viên.<br>
+                - <b>a) Đúng:</b> Số phần tử không gian mẫu là $C_{18}^3 = 816$.<br>
+                - <b>b) Sai:</b> Số cách lấy 3 bi đỏ là $C_6^3 = 20$. Xác suất là $\frac{20}{816} = \frac{5}{204} \neq \frac{1}{272}$.<br>
+                - <b>c) Đúng:</b> Số cách lấy 3 viên đủ 3 màu là $C_5^1 \times C_6^1 \times C_7^1 = 210$. Xác suất là $\frac{210}{816} = \frac{35}{136}$.<br>
+                - <b>d) Đúng:</b> Biến cố đối là "Chọn được 3 viên bi xanh" có $C_5^3 = 10$ cách. Xác suất 3 bi xanh là $\frac{10}{816} = \frac{5}{408}$. Xác suất chọn được nhiều nhất 2 viên bi xanh là phần bù: $1 - \frac{5}{408} = \frac{403}{408}$.
+            </div>
+        </div>
+
+        <!-- P2 Q2 -->
+        <div class="question" id="p2q2-container">
+            <div><b>Câu 2:</b> Cho elip $(E)$ có một tiêu điểm $F_1(4;0)$ và đi qua điểm $A(5;0)$. Gọi $M$ là điểm trên elip có tọa độ là các số dương.</div>
+            <table class="tf-table">
+                <tr><th>Phát biểu</th><th>Đúng</th><th>Sai</th></tr>
+                <tr>
+                    <td><b>a)</b> Elip $(E)$ có tiêu điểm còn lại là $F_2(0;-4)$.</td>
+                    <td><input type="radio" name="p2q2a" value="True"></td>
+                    <td><input type="radio" name="p2q2a" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>b)</b> Phương trình chính tắc của elip $\frac{x^2}{25} + \frac{y^2}{9} = 0$.</td>
+                    <td><input type="radio" name="p2q2b" value="True"></td>
+                    <td><input type="radio" name="p2q2b" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>c)</b> Tổng các khoảng cách từ mỗi điểm thuộc elip tới hai tiêu điểm bằng 25.</td>
+                    <td><input type="radio" name="p2q2c" value="True"></td>
+                    <td><input type="radio" name="p2q2c" value="False"></td>
+                </tr>
+                <tr>
+                    <td><b>d)</b> Để $\widehat{F_1MF_2} = 90^\circ$ thì $M$ có tọa độ là $\left(\frac{5\sqrt{7}}{4}; \frac{9}{4}\right)$.</td>
+                    <td><input type="radio" name="p2q2d" value="True"></td>
+                    <td><input type="radio" name="p2q2d" value="False"></td>
+                </tr>
+            </table>
+            <div class="solution" id="sol-p2q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Từ $F_1(4;0)$ nằm trên $Ox \Rightarrow c = 4$. Điểm $A(5;0)$ có khoảng cách $>c$ nên là đỉnh trên trục lớn $\Rightarrow a = 5$.<br>
+                Suy ra $b^2 = a^2 - c^2 = 25 - 16 = 9 \Rightarrow b = 3$.<br>
+                - <b>a) Sai:</b> Tiêu điểm còn lại phải nằm trên trục $Ox$ nên là $(-4;0)$, không phải $(0;-4)$.<br>
+                - <b>b) Sai:</b> Phương trình elip chính tắc là $\frac{x^2}{25} + \frac{y^2}{9} = 1$, chứ không phải bằng $0$.<br>
+                - <b>c) Sai:</b> Tổng khoảng cách $2a = 10$, chứ không phải $25$.<br>
+                - <b>d) Đúng:</b> Góc nhìn $90^\circ \Rightarrow OM = c = 4 \Rightarrow x^2 + y^2 = 16$. Giải hệ với phương trình elip ta được $y^2 = \frac{81}{16} \Rightarrow y = \frac{9}{4}$ và $x^2 = \frac{175}{16} \Rightarrow x = \frac{5\sqrt{7}}{4}$ (do $M$ có tọa độ dương).
+            </div>
+        </div>
+
+        <!-- PHẦN III -->
+        <div class="section-title">PHẦN III. Câu trắc nghiệm trả lời ngắn. (2.0 điểm)</div>
+        <p>Thí sinh trả lời từ câu 1 đến câu 4. Nhập số vào ô trống.</p>
+
+        <!-- P3 Q1 -->
+        <div class="question" id="p3q1-container">
+            <div><b>Câu 1:</b> Cho một đa giác đều gồm 18 đỉnh. Chọn ngẫu nhiên 3 đỉnh trong số 18 đỉnh của đa giác, tính xác suất để ba đỉnh được chọn tạo thành một tam giác vuông. (Kết quả làm tròn đến hàng phần trăm)</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q1">
+            <div class="solution" id="sol-p3q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Đa giác đều 18 đỉnh sẽ có $18 / 2 = 9$ đường chéo đi qua tâm đường tròn ngoại tiếp đa giác (chính là đường kính).<br>
+                Một tam giác tạo bởi 3 đỉnh là tam giác vuông khi và chỉ khi nó có 1 cạnh là đường kính.<br>
+                Có 9 cách chọn 1 đường kính. Ứng với mỗi đường kính, có $18 - 2 = 16$ cách chọn đỉnh còn lại (đỉnh vuông) tạo thành 1 tam giác vuông.<br>
+                Vậy có $9 \times 16 = 144$ tam giác vuông.<br>
+                Không gian mẫu (chọn 3 từ 18 đỉnh): $C_{18}^3 = 816$.<br>
+                Xác suất cần tính: $P = \frac{144}{816} = \frac{3}{17} \approx 0,1764...$<br>
+                Làm tròn đến hàng phần trăm ta được $0,18$.<br>
+                <b>Đáp án: 0.18</b>
+            </div>
+        </div>
+
+        <!-- P3 Q2 -->
+        <div class="question" id="p3q2-container">
+            <div><b>Câu 2:</b> Từ các chữ số $0, 1, 2, 3, 5, 6, 8, 9$, có thể lập được bao nhiêu số tự nhiên $\overline{a_1 a_2 a_3 a_4 a_5}$ có 5 chữ số đôi một khác nhau và thỏa mãn yêu cầu $a_1 < a_2 < a_3$ và $a_3 > a_4 > a_5$.</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q2">
+            <div class="solution" id="sol-p3q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Có tổng cộng 8 chữ số. Khi chọn 5 chữ số bất kỳ, chữ số lớn nhất bắt buộc phải ở vị trí $a_3$ (vì $a_3$ lớn hơn tất cả 4 chữ số còn lại).<br>
+                Số cách chọn 5 chữ số từ 8 chữ số: $C_8^5 = 56$ cách.<br>
+                Với mỗi nhóm 5 chữ số, trừ số lớn nhất làm $a_3$, 4 chữ số còn lại sẽ được chia làm hai nhóm (mỗi nhóm 2 chữ số) cho vị trí $(a_1, a_2)$ và $(a_4, a_5)$. Tự động các chữ số trong mỗi nhóm sẽ tự sắp xếp theo thứ tự (tăng/giảm) nên có $C_4^2 = 6$ cách xếp.<br>
+                Vậy nếu cho phép $a_1=0$, có $56 \times 6 = 336$ cách.<br>
+                Tuy nhiên, do yêu cầu là số tự nhiên có 5 chữ số nên $a_1 \neq 0$. Ta cần trừ đi trường hợp $a_1 = 0$.<br>
+                Trường hợp $a_1 = 0$ xảy ra khi chọn bộ 5 số có chứa số 0 (có $C_7^4 = 35$ cách). Vì 0 là số nhỏ nhất nên luôn nằm ở $a_1$ (nhóm $a_1, a_2$). Cần chọn 1 số đi cùng số 0 từ 3 số nhỏ còn lại $\Rightarrow$ Có 3 cách.<br>
+                Số trường hợp $a_1 = 0$ là: $35 \times 3 = 105$.<br>
+                Số lượng các số thỏa mãn: $336 - 105 = 231$.<br>
+                <b>Đáp án: 231</b>
+            </div>
+        </div>
+
+        <!-- P3 Q3 -->
+        <div class="question" id="p3q3-container">
+            <div><b>Câu 3:</b> Trong mặt phẳng tọa độ $Oxy$, cho elip có phương trình chính tắc là $\frac{x^2}{25} + \frac{y^2}{9} = 1$. Giả sử $M(x_0; y_0)$ là điểm nằm trên elip và $M$ nhìn hai tiêu điểm của elip dưới một góc vuông. Xác định $H = x_0^2 - y_0^2$. (Kết quả làm tròn đến hàng phần trăm)</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q3">
+            <div class="solution" id="sol-p3q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Elip có $a^2 = 25, b^2 = 9 \Rightarrow c^2 = 16 \Rightarrow c = 4$. Tiêu cự $F_1F_2 = 2c = 8$.<br>
+                $\widehat{F_1MF_2} = 90^\circ \Rightarrow MF_1^2 + MF_2^2 = (2c)^2 = 64$.<br>
+                Mặt khác, $MF_1 + MF_2 = 2a = 10 \Rightarrow (MF_1 + MF_2)^2 = 100 \Rightarrow 64 + 2MF_1 MF_2 = 100 \Rightarrow MF_1 MF_2 = 18$.<br>
+                Áp dụng công thức bán kính qua tiêu: $MF_1 = a + \frac{c}{a}x_0$, $MF_2 = a - \frac{c}{a}x_0$.<br>
+                $MF_1 MF_2 = a^2 - \frac{c^2}{a^2}x_0^2 = 25 - \frac{16}{25}x_0^2 = 18 \Rightarrow \frac{16}{25}x_0^2 = 7 \Rightarrow x_0^2 = \frac{175}{16}$.<br>
+                Điểm $M \in (E) \Rightarrow \frac{x_0^2}{25} + \frac{y_0^2}{9} = 1 \Rightarrow \frac{175/16}{25} + \frac{y_0^2}{9} = 1 \Rightarrow \frac{7}{16} + \frac{y_0^2}{9} = 1 \Rightarrow \frac{y_0^2}{9} = \frac{9}{16} \Rightarrow y_0^2 = \frac{81}{16}$.<br>
+                Vậy $H = x_0^2 - y_0^2 = \frac{175}{16} - \frac{81}{16} = \frac{94}{16} = 5,875$.<br>
+                Làm tròn đến hàng phần trăm: $5,88$.<br>
+                <b>Đáp án: 5.88</b>
+            </div>
+        </div>
+
+        <!-- P3 Q4 -->
+        <div class="question" id="p3q4-container">
+            <div><b>Câu 4:</b> Trong mặt phẳng tọa độ $Oxy$, biết rằng phương trình đường tròn đi qua ba điểm $A(1;7), B(-2;6), C(5;-1)$ có dạng $x^2 + y^2 - 2ax - 2by + c = 0$. Tính $S = a + b + c$.</div>
+            KQ: <input type="text" class="short-answer-input" id="p3q4">
+            <div class="solution" id="sol-p3q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Thay lần lượt tọa độ 3 điểm vào phương trình:<br>
+                - Với $A(1;7)$: $1 + 49 - 2a - 14b + c = 0 \Leftrightarrow 2a + 14b - c = 50$ (1)<br>
+                - Với $B(-2;6)$: $4 + 36 + 4a - 12b + c = 0 \Leftrightarrow -4a + 12b - c = 40$ (2)<br>
+                - Với $C(5;-1)$: $25 + 1 - 10a + 2b + c = 0 \Leftrightarrow 10a - 2b - c = 26$ (3)<br>
+                Lấy (1) trừ (2): $6a + 2b = 10 \Leftrightarrow 3a + b = 5$.<br>
+                Lấy (1) trừ (3): $-8a + 16b = 24 \Leftrightarrow -a + 2b = 3$.<br>
+                Giải hệ tìm được $a = 1, b = 2$.<br>
+                Thay vào (1): $2(1) + 14(2) - c = 50 \Rightarrow 30 - c = 50 \Rightarrow c = -20$.<br>
+                Tổng $S = a + b + c = 1 + 2 - 20 = -17$.<br>
+                <b>Đáp án: -17</b>
+            </div>
+        </div>
+
+        <!-- PHẦN IV -->
+        <div class="section-title">PHẦN IV. Tự luận (3.0 điểm)</div>
+        <p>Học sinh nhập đáp án ngắn gọn (tọa độ, số hoặc phân số) vào ô trống cho các câu hỏi tự luận dưới đây.</p>
+
+        <!-- P4 Q1 -->
+        <div class="question" id="p4q1-container">
+            <div><b>Câu 1:</b> Trong mặt phẳng $Oxy$, cho elip có tiêu cự bằng 6 và tổng khoảng cách từ mỗi điểm trên elip đến hai tiêu điểm bằng 14. Tìm phương trình chính tắc của elip. <i>(Nhập định dạng x^2/a^2+y^2/b^2=1)</i></div>
+            KQ: <input type="text" class="short-answer-input" id="p4q1" placeholder="x^2/a^2+y^2/b^2=1">
+            <div class="solution" id="sol-p4q1">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Elip có tiêu cự $2c = 6 \Rightarrow c = 3$.<br>
+                Tổng khoảng cách từ mỗi điểm trên elip đến hai tiêu điểm là $2a = 14 \Rightarrow a = 7 \Rightarrow a^2 = 49$.<br>
+                Suy ra $b^2 = a^2 - c^2 = 49 - 9 = 40$.<br>
+                Phương trình chính tắc của elip là: $\frac{x^2}{49} + \frac{y^2}{40} = 1$.<br>
+                <b>Đáp án: x^2/49+y^2/40=1</b>
+            </div>
+        </div>
+
+        <!-- P4 Q2 -->
+        <div class="question" id="p4q2-container">
+            <div><b>Câu 2:</b> Tìm hệ số của số hạng chứa $x^4$ trong khai triển $(2 + 3x)^5$.</div>
+            KQ: <input type="text" class="short-answer-input" id="p4q2">
+            <div class="solution" id="sol-p4q2">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Số hạng tổng quát trong khai triển là: $T_{k+1} = C_5^k \cdot 2^{5-k} \cdot (3x)^k = C_5^k \cdot 2^{5-k} \cdot 3^k \cdot x^k$.<br>
+                Để số hạng chứa $x^4$, ta có $k = 4$.<br>
+                Hệ số là: $C_5^4 \cdot 2^{5-4} \cdot 3^4 = 5 \cdot 2 \cdot 81 = 810$.<br>
+                <b>Đáp án: 810</b>
+            </div>
+        </div>
+
+        <!-- P4 Q3 -->
+        <div class="question" id="p4q3-container">
+            <div><b>Câu 3:</b> Cho hai đường thẳng $a$ và $b$ song song với nhau. Trên đường thẳng $a$ có 5 điểm phân biệt và trên đường thẳng $b$ có 8 điểm phân biệt. Hỏi có thể vẽ được bao nhiêu tam giác có 3 đỉnh thuộc tập hợp các điểm phân biệt đã cho?</div>
+            KQ: <input type="text" class="short-answer-input" id="p4q3">
+            <div class="solution" id="sol-p4q3">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Một tam giác được tạo thành nếu ta chọn:<br>
+                - 1 điểm trên $a$ và 2 điểm trên $b$: số cách là $C_5^1 \times C_8^2 = 5 \times 28 = 140$.<br>
+                - 2 điểm trên $a$ và 1 điểm trên $b$: số cách là $C_5^2 \times C_8^1 = 10 \times 8 = 80$.<br>
+                Tổng số tam giác tạo thành là: $140 + 80 = 220$ (tam giác).<br>
+                (Hoặc làm theo cách: Tổng số bộ 3 điểm $C_{13}^3 = 286$, trừ đi số bộ thẳng hàng $C_5^3 + C_8^3 = 10 + 56 = 66 \Rightarrow 286 - 66 = 220$).<br>
+                <b>Đáp án: 220</b>
+            </div>
+        </div>
+
+        <!-- P4 Q4 -->
+        <div class="question" id="p4q4-container">
+            <div><b>Câu 4:</b> Từ các chữ số $0, 1, 2, 3, 4, 5$ có thể lập được bao nhiêu số tự nhiên chẵn gồm 4 chữ số khác nhau?</div>
+            KQ: <input type="text" class="short-answer-input" id="p4q4">
+            <div class="solution" id="sol-p4q4">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Gọi số cần tìm là $\overline{abcd}$. Số chẵn nên chữ số tận cùng $d \in \{0, 2, 4\}$. Ta chia thành 2 trường hợp:<br>
+                - TH1: $d = 0$. Chữ số 0 đã được dùng nên $a$ có 5 cách chọn, $b$ có 4, $c$ có 3. Số cách: $1 \times A_5^3 = 60$.<br>
+                - TH2: $d \in \{2, 4\}$ (có 2 cách). Chữ số $a \neq 0$ và $a \neq d \Rightarrow a$ có 4 cách chọn. Hai chữ số $b, c$ chọn từ 4 số còn lại $\Rightarrow A_4^2 = 12$. Số cách: $2 \times 4 \times 12 = 96$.<br>
+                Tổng số cách lập là: $60 + 96 = 156$ (số).<br>
+                <b>Đáp án: 156</b>
+            </div>
+        </div>
+
+        <!-- P4 Q5 -->
+        <div class="question" id="p4q5-container">
+            <div><b>Câu 5:</b> Chọn ngẫu nhiên hai số từ tập hợp $\{1; 2; 3;...; 9; 10; 11\}$. Tính xác suất của biến cố: "Tích của hai số được chọn là một số lẻ". <i>(Nhập đáp án dạng phân số tối giản a/b)</i></div>
+            KQ: <input type="text" class="short-answer-input" id="p4q5" placeholder="a/b">
+            <div class="solution" id="sol-p4q5">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Không gian mẫu (chọn 2 số từ 11 số): $n(\Omega) = C_{11}^2 = 55$.<br>
+                Tích của hai số là số lẻ khi và chỉ khi cả hai số được chọn đều là số lẻ.<br>
+                Tập hợp có 6 số lẻ: $\{1, 3, 5, 7, 9, 11\}$.<br>
+                Số cách chọn 2 số lẻ: $C_6^2 = 15$.<br>
+                Xác suất cần tính là: $P = \frac{15}{55} = \frac{3}{11}$.<br>
+                <b>Đáp án: 3/11</b>
+            </div>
+        </div>
+
+        <!-- P4 Q6 -->
+        <div class="question" id="p4q6-container">
+            <div><b>Câu 6:</b> Để thu tín hiệu truyền từ vệ tinh người ta sử dụng ăng-ten parabol được cấu tạo từ bề mặt phản xạ sóng điện từ mà mặt cắt qua trục là đường parabol... Một kĩ sư thiết kế một ăng-ten parabol với mặt cắt qua trục là đường parabol $(P)$. Ăng-ten có đường kính $AB = 2,4m$ và tham số tiêu của $(P)$ là $1,8m$. Hãy tính chiều sâu của ăng-ten parabol này.</div>
+            <div class="img-container">
+                <img src="6IIII.png" alt="Hình Câu 6 Phần 4 - Vui lòng đặt file 6IIII.png cùng thư mục">
+            </div>
+            KQ: <input type="text" class="short-answer-input" id="p4q6">
+            <div class="solution" id="sol-p4q6">
+                <div class="solution-title">Lời giải chi tiết:</div>
+                Gắn hệ trục tọa độ $Oxy$ sao cho đỉnh parabol trùng gốc $O(0;0)$ và trục đối xứng trùng trục hoành $Ox$.<br>
+                Phương trình chính tắc của parabol là $y^2 = 2px$. Với tham số tiêu $p = 1,8$, ta có: $y^2 = 3,6x$.<br>
+                Vì đường kính miệng ăng-ten là $AB = 2,4m$ nên tọa độ điểm $A$ nằm trên vành miệng có tung độ $y = \frac{2,4}{2} = 1,2$.<br>
+                Thay $y = 1,2$ vào phương trình parabol để tìm chiều sâu (hoành độ $x$):<br>
+                $1,2^2 = 3,6x \Leftrightarrow 1,44 = 3,6x \Rightarrow x = \frac{1,44}{3,6} = 0,4$ (m).<br>
+                Vậy chiều sâu của ăng-ten parabol này là $0,4m$.<br>
+                <b>Đáp án: 0.4</b>
+            </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="btn-submit" onclick="submitQuiz()">KẾT THÚC</button>
+    </form>
+
+    <div id="result-container">
+        <h2>Kết quả làm bài</h2>
+        <h3 id="total-score">Điểm của bạn: 0 / 10</h3>
+        <p><i>Kéo lên trên để xem đáp án và lời giải chi tiết cho từng câu.</i></p>
+    </div>
+</div>
+
+<script>
+    const correctAnswers = {
+        // Phần 1
+        p1: { q1: 'C', q2: 'A', q3: 'A', q4: 'B', q5: 'B', q6: 'D', q7: 'A', q8: 'A', q9: 'D', q10: 'C', q11: 'C', q12: 'C' },
+        // Phần 2
+        p2: {
+            q1: { a: 'True', b: 'False', c: 'True', d: 'True' },
+            q2: { a: 'False', b: 'False', c: 'False', d: 'True' }
+        },
+        // Phần 3
+        p3: {
+            q1: ['0.18', '0,18'],
+            q2: ['231'],
+            q3: ['5.88', '5,88'],
+            q4: ['-17']
+        },
+        // Phần 4
+        p4: {
+            q1: ['x^2/49+y^2/40=1', 'x^2/49+y^2/40=1.'],
+            q2: ['810'],
+            q3: ['220'],
+            q4: ['156'],
+            q5: ['3/11'],
+            q6: ['0.4', '0,4']
+        }
+    };
+
+    function submitQuiz() {
+        let totalScore = 0;
+        const form = document.getElementById('quizForm');
+
+        // Vô hiệu hóa form
+        const inputs = form.querySelectorAll('input');
+        inputs.forEach(input => input.disabled = true);
+        document.getElementById('btn-submit').disabled = true;
+
+        // Chấm Phần I (12 câu * 0.25đ)
+        for (let i = 1; i <= 12; i++) {
+            const selected = document.querySelector(`input[name="p1q${i}"]:checked`);
+            const correctAnswer = correctAnswers.p1[`q${i}`];
+            
+            // Highlight
+            const options = document.querySelectorAll(`input[name="p1q${i}"]`);
+            options.forEach(opt => {
+                if (opt.value === correctAnswer) {
+                    opt.parentElement.style.color = "var(--success)";
+                    opt.parentElement.style.fontWeight = "bold";
+                } else if (opt.checked && opt.value !== correctAnswer) {
+                    opt.parentElement.style.color = "var(--danger)";
+                }
+            });
+
+            if (selected && selected.value === correctAnswer) {
+                totalScore += 0.25;
+            }
+            // Hiển thị lời giải
+            document.getElementById(`sol-p1q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần II (2 câu * 1đ, chia tỉ lệ)
+        for (let i = 1; i <= 2; i++) {
+            let correctParts = 0;
+            const parts = ['a', 'b', 'c', 'd'];
+            parts.forEach(part => {
+                const selected = document.querySelector(`input[name="p2q${i}${part}"]:checked`);
+                const correctAnswer = correctAnswers.p2[`q${i}`][part];
+                
+                // Highlight row
+                const tr = document.querySelector(`input[name="p2q${i}${part}"]`).closest('tr');
+                if (selected) {
+                    if (selected.value === correctAnswer) {
+                        correctParts++;
+                        tr.style.backgroundColor = "#e6f4ea"; // Xanh nhẹ
+                    } else {
+                        tr.style.backgroundColor = "#fce8e6"; // Đỏ nhẹ
+                    }
+                } else {
+                    tr.style.backgroundColor = "#fce8e6"; // Không chọn coi như sai
+                }
+            });
+
+            // Tính điểm theo quy định
+            if (correctParts === 4) totalScore += 1.0;
+            else if (correctParts === 3) totalScore += 0.5;
+            else if (correctParts === 2) totalScore += 0.25;
+            else if (correctParts === 1) totalScore += 0.1;
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p2q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần III (4 câu * 0.5đ)
+        for (let i = 1; i <= 4; i++) {
+            const inputField = document.getElementById(`p3q${i}`);
+            const userAnswer = inputField.value.trim().replace(/\s/g, ''); // Xóa khoảng trắng
+            const correctArr = correctAnswers.p3[`q${i}`];
+
+            if (correctArr.includes(userAnswer)) {
+                totalScore += 0.5;
+                inputField.style.borderColor = "var(--success)";
+                inputField.style.backgroundColor = "#e6f4ea";
+            } else {
+                inputField.style.borderColor = "var(--danger)";
+                inputField.style.backgroundColor = "#fce8e6";
+            }
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p3q${i}`).style.display = 'block';
+        }
+
+        // Chấm Phần IV (6 câu * 0.5đ)
+        for (let i = 1; i <= 6; i++) {
+            const inputField = document.getElementById(`p4q${i}`);
+            const userAnswer = inputField.value.trim().replace(/\s/g, '').toLowerCase(); // Xóa khoảng trắng, đưa về chữ thường
+            const correctArr = correctAnswers.p4[`q${i}`];
+
+            if (correctArr.includes(userAnswer)) {
+                totalScore += 0.5;
+                inputField.style.borderColor = "var(--success)";
+                inputField.style.backgroundColor = "#e6f4ea";
+            } else {
+                inputField.style.borderColor = "var(--danger)";
+                inputField.style.backgroundColor = "#fce8e6";
+            }
+
+            // Hiển thị lời giải
+            document.getElementById(`sol-p4q${i}`).style.display = 'block';
+        }
+
+        // Hiển thị kết quả
+        const resultContainer = document.getElementById('result-container');
+        resultContainer.style.display = 'block';
+        document.getElementById('total-score').innerText = `Điểm của bạn: ${totalScore.toFixed(2)} / 10`;
+
+        // Yêu cầu MathJax render lại các công thức trong phần lời giải vừa hiện
+        if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+            MathJax.typesetPromise().then(() => {
+                console.log('MathJax rendered solutions');
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
